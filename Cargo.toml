@@ -2,7 +2,6 @@
 members = [
   "crates/authz-cedar",
   "crates/jmap-tmp",
-  "crates/data",
 ]
 resolver = "2"
 
