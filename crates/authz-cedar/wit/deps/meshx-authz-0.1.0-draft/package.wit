@@ -12,8 +12,17 @@ interface engine {
         id: string,
     }
 
+    /// The authenticated caller. Guests take it from headers a trusted gateway
+    /// sets (`x-user-sub`, `x-user-email`); the host strips those headers from
+    /// any other peer.
+    record principal {
+        sub: string,
+        email: option<string>,
+        ip-addr: option<string>,
+    }
+
     resource context {
-        init: static func() -> own<context>;
+        init: static func(principal: principal) -> own<context>;
     }
 
     validate: func(ctx: borrow<context>, action: entity, %resource: entity) -> result<bool, error>;

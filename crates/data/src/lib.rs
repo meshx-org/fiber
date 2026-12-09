@@ -6,7 +6,7 @@ use tokio::sync::RwLock;
 use tracing::{debug, instrument, warn};
 use wash_runtime::engine::ctx::{ActiveCtx, SharedCtx, extract_active_ctx};
 use wash_runtime::engine::workload::{ResolvedWorkload, WorkloadItem};
-use wash_runtime::plugin::HostPlugin;
+use wash_runtime::plugin::{HostPlugin, WitInterfaces};
 use wash_runtime::wit::{WitInterface, WitWorld};
 
 use wash_runtime::plugin::WorkloadTracker;
@@ -46,7 +46,7 @@ impl HostPlugin for DatastorePlugin {
     async fn on_workload_item_bind<'a>(
         &self,
         component_handle: &mut WorkloadItem<'a>,
-        interfaces: HashSet<WitInterface>,
+        interfaces: WitInterfaces<'_>,
     ) -> anyhow::Result<()> {
         let Some(interface) = interfaces
             .iter()
@@ -56,7 +56,7 @@ impl HostPlugin for DatastorePlugin {
         };
 
         bindings::meshx::data::types::add_to_linker::<_, SharedCtx>(
-            component_handle.linker(),
+            component_handle.linker()?,
             extract_active_ctx,
         )?;
 
@@ -76,8 +76,9 @@ impl HostPlugin for DatastorePlugin {
     ) -> anyhow::Result<()> {
         let instance_pre = workload.instantiate_pre(component_id).await?;
 
-        let pre =
-            bindings::DataPre::new(instance_pre).context("failed to instantiate messaging pre")?;
+        let pre = bindings::DataPre::new(instance_pre)
+            .map_err(anyhow::Error::from)
+            .context("failed to instantiate messaging pre")?;
 
         let workload = workload.clone();
         let component_id = component_id.to_string();
@@ -111,7 +112,7 @@ impl HostPlugin for DatastorePlugin {
     async fn on_workload_unbind(
         &self,
         workload_id: &str,
-        _interfaces: HashSet<WitInterface>,
+        _interfaces: WitInterfaces<'_>,
     ) -> anyhow::Result<()> {
         tracing::debug!("Datastore plugin unbound from workload '{workload_id}'");
         Ok(())
