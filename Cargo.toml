@@ -3,7 +3,6 @@ members = [
   "crates/authz-cedar",
   "crates/jmap-tmp",
   "crates/data",
-  "crates/schema-provider",
 ]
 resolver = "2"
 
@@ -27,12 +26,6 @@ unwrap_used = 'deny'
 anyhow = "1"
 async-trait = "0.1"
 cedar-policy = "4"
-itertools = "0.14"
-serde = {version = "1", default-features = false}
-serde_json = {version = "1", default-features = false}
-sqlparser = "0.53"
-sqlx = {version = "0.8", features = ["postgres", "runtime-tokio-rustls", "macros"]}
-thiserror = "2"
 tokio = {version = "1", features = ["macros", "rt-multi-thread"]}
 tracing = "0.1"
 wash-runtime = {git = "https://github.com/wasmCloud/wasmCloud.git", tag = "v2.13.1"}
