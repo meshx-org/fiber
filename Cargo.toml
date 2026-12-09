@@ -3,7 +3,6 @@ members = [
   "crates/authz-cedar",
   "crates/jmap-tmp",
   "crates/data",
-  "crates/schema-manager",
   "crates/schema-provider",
 ]
 resolver = "2"
@@ -29,9 +28,7 @@ anyhow = "1"
 async-trait = "0.1"
 cedar-policy = "4"
 itertools = "0.14"
-murmur3 = "0.5"
 serde = {version = "1", default-features = false}
-serde_cbor = "0"
 serde_json = {version = "1", default-features = false}
 sqlparser = "0.53"
 sqlx = {version = "0.8", features = ["postgres", "runtime-tokio-rustls", "macros"]}
