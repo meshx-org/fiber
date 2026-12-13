@@ -29,6 +29,6 @@ tokio = {version = "1", features = ["macros", "rt-multi-thread"]}
 tracing = "0.1"
 # Only the core host and plugin API: its default features compile every
 # built-in plugin (Postgres, NATS, Redis, WebGPU, ...) into whatever uses fiber.
-wash-runtime = {git = "https://github.com/wasmCloud/wasmCloud.git", tag = "v2.13.1", default-features = false}
+wash-runtime = {version = "2.13.1", default-features = false}
 wasmtime = {version = "48", default-features = false}
 wstd = {version = "0.6"}
